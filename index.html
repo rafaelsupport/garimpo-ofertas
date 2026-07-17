@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Garimpo Ofertas — as melhores pechinchas, garimpadas pra você</title>
+<meta name="description" content="Garimpo as melhores ofertas da internet e mando na hora no grupo. Entre e não perca tempo cavando." />
+<meta property="og:title" content="Garimpo Ofertas" />
+<meta property="og:description" content="A pechincha tá lá no fundo. Eu cavo, você aproveita." />
+<meta property="og:type" content="website" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+<style>
+  /* ============================================================
+     GARIMPO OFERTAS — link na bio
+     Paleta mineral: ardósia escura + ouro (o tesouro) + malaquita
+     ============================================================ */
+  :root {
+    --bg:        #15171C;   /* ardósia profunda, fria (pedra molhada) */
+    --bg-2:      #1B1E25;   /* fundo elevado */
+    --surface:   #202430;   /* cards */
+    --surface-2: #262B39;   /* card hover */
+    --line:      #333A4A;   /* divisórias */
+    --gold:      #E8B04B;   /* o ouro — usar com parcimônia */
+    --gold-hi:   #F6D48A;   /* brilho do ouro */
+    --gold-deep: #B4832E;   /* sombra do ouro */
+    --gem:       #46C6A6;   /* malaquita — 2ª cor, raríssima */
+    --ink:       #ECE7DD;   /* títulos, off-white quente */
+    --ink-soft:  #A6ADBB;   /* texto secundário */
+    --ink-dim:   #6E7686;   /* legendas */
+    --radius:    16px;
+    --maxw:      460px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    background:
+      radial-gradient(120% 60% at 50% -10%, rgba(232,176,75,0.10), transparent 60%),
+      radial-gradient(90% 50% at 50% 110%, rgba(70,198,166,0.05), transparent 60%),
+      var(--bg);
+    color: var(--ink);
+    font-family: "Hanken Grotesk", system-ui, sans-serif;
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px 56px;
+    /* grão sutil de "terra/poeira" */
+    background-attachment: fixed;
+  }
+
+  /* textura de poeira dourada sobre tudo, bem leve */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    z-index: 0;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: var(--maxw);
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ---------- animação de entrada (respeitando reduce-motion) ---------- */
+  .rise { opacity: 0; transform: translateY(14px); animation: rise .7s cubic-bezier(.2,.7,.2,1) forwards; }
+  .d1 { animation-delay: .05s } .d2 { animation-delay: .13s }
+  .d3 { animation-delay: .21s } .d4 { animation-delay: .29s }
+  .d5 { animation-delay: .37s } .d6 { animation-delay: .45s }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+
+  /* ---------- cabeçalho / marca ---------- */
+  .head { text-align: center; margin-bottom: 30px; }
+
+  .mark {
+    width: 74px; height: 74px; margin: 0 auto 16px;
+    display: block;
+  }
+  .mark .nugget { transform-origin: center; }
+  .glint { animation: glint 3.4s ease-in-out infinite; transform-origin: center; }
+  @keyframes glint {
+    0%, 78%, 100% { opacity: .0; transform: scale(.6); }
+    86% { opacity: .9; transform: scale(1); }
+  }
+
+  .brand {
+    font-family: "Fraunces", serif;
+    font-weight: 600;
+    font-size: 33px;
+    letter-spacing: -0.015em;
+    line-height: 1.05;
+    color: var(--ink);
+  }
+  .brand em {
+    font-style: italic;
+    color: var(--gold);
+    font-weight: 600;
+  }
+  .handle {
+    font-family: "Space Mono", monospace;
+    font-size: 12.5px;
+    color: var(--ink-dim);
+    letter-spacing: 0.02em;
+    margin-top: 8px;
+  }
+  .tagline {
+    font-family: "Fraunces", serif;
+    font-size: 15.5px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    margin-top: 14px;
+    max-width: 30ch;
+    margin-left: auto; margin-right: auto;
+  }
+
+  /* ---------- rótulo de seção (eyebrow) ---------- */
+  .eyebrow {
+    font-family: "Space Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: flex; align-items: center; gap: 10px;
+    margin: 30px 4px 12px;
+  }
+  .eyebrow::after {
+    content: ""; flex: 1; height: 1px;
+    background: linear-gradient(90deg, var(--line), transparent);
+  }
+
+  /* ---------- botões principais (canais) ---------- */
+  .cta {
+    display: flex; align-items: center; gap: 14px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    text-decoration: none;
+    color: var(--ink);
+    margin-bottom: 12px;
+    transition: transform .15s ease, border-color .2s ease, background .2s ease;
+  }
+  .cta:hover, .cta:focus-visible {
+    transform: translateY(-2px);
+    border-color: var(--gold-deep);
+    background: var(--surface-2);
+    outline: none;
+  }
+  .cta:focus-visible { box-shadow: 0 0 0 3px rgba(232,176,75,.35); }
+  .cta .ic {
+    width: 42px; height: 42px; flex: none;
+    display: grid; place-items: center;
+    border-radius: 11px;
+    background: rgba(232,176,75,.10);
+    color: var(--gold);
+  }
+  .cta.primary .ic { background: var(--gold); color: #23180a; }
+  .cta .txt { flex: 1; min-width: 0; }
+  .cta .txt b { font-weight: 600; font-size: 15.5px; display: block; }
+  .cta .txt span { font-size: 12.5px; color: var(--ink-soft); }
+  .cta .arw { color: var(--ink-dim); flex: none; transition: transform .15s ease, color .2s; }
+  .cta:hover .arw { transform: translateX(3px); color: var(--gold); }
+
+  /* card em estado "em breve": visível, porém não clicável */
+  .cta.disabled { cursor: default; opacity: .62; }
+  .cta.disabled:hover {
+    transform: none; border-color: var(--line); background: var(--surface);
+  }
+  .cta .soon {
+    font-family: "Space Mono", monospace;
+    font-size: 10px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--ink-dim); flex: none;
+    border: 1px solid var(--line); border-radius: 999px;
+    padding: 4px 9px;
+  }
+
+  /* ---------- pepita da semana (elemento-assinatura) ---------- */
+  .pepita {
+    position: relative;
+    background:
+      linear-gradient(180deg, rgba(232,176,75,.06), transparent 40%),
+      var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 18px;
+    overflow: hidden;
+  }
+  .pepita::before { /* filete de ouro no topo, como veio de minério */
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold-hi), var(--gold-deep), transparent);
+  }
+  .pepita-body { display: flex; gap: 16px; align-items: center; }
+  .pepita-img {
+    width: 92px; height: 92px; flex: none;
+    border-radius: 13px; object-fit: cover;
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+  }
+  .pepita-info { flex: 1; min-width: 0; }
+  .pepita-info h3 {
+    font-family: "Fraunces", serif; font-weight: 600;
+    font-size: 17px; line-height: 1.2; color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .price {
+    font-family: "Space Mono", monospace; font-weight: 700;
+    display: inline-block;
+    background: rgba(232,176,75,.12);
+    color: var(--gold-hi);
+    border: 1px dashed var(--gold-deep);
+    padding: 4px 9px; border-radius: 7px;
+    font-size: 15px;
+  }
+  .price s { color: var(--ink-dim); font-weight: 400; font-size: 12px; margin-right: 6px; text-decoration: line-through; }
+  .pepita-cta {
+    display: block; text-align: center; text-decoration: none;
+    margin-top: 16px;
+    background: var(--gold);
+    color: #23180a; font-weight: 600; font-size: 15px;
+    padding: 13px; border-radius: 12px;
+    transition: transform .15s ease, background .2s ease;
+  }
+  .pepita-cta:hover, .pepita-cta:focus-visible {
+    transform: translateY(-2px); background: var(--gold-hi); outline: none;
+  }
+  .pepita-cta:focus-visible { box-shadow: 0 0 0 3px rgba(232,176,75,.4); }
+
+  /* ---------- onde eu garimpo (marketplaces) ---------- */
+  .stores { display: flex; flex-wrap: wrap; gap: 10px; }
+  .store {
+    flex: 1 1 auto; min-width: 46%;
+    display: flex; align-items: center; gap: 10px;
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-radius: 12px; padding: 12px 14px;
+    text-decoration: none; color: var(--ink-soft);
+    font-size: 14px; font-weight: 500;
+    transition: border-color .2s, color .2s, transform .15s;
+  }
+  .store:hover, .store:focus-visible {
+    border-color: var(--gold-deep); color: var(--ink); transform: translateY(-2px);
+    outline: none;
+  }
+  .store .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gem); flex: none; }
+
+  /* ---------- transparência / rodapé ---------- */
+  .note {
+    margin-top: 28px;
+    font-size: 12.5px; color: var(--ink-dim);
+    text-align: center; line-height: 1.6;
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+  }
+  .note b { color: var(--ink-soft); font-weight: 600; }
+  .foot {
+    margin-top: 18px; text-align: center;
+    font-family: "Space Mono", monospace; font-size: 11px;
+    color: var(--ink-dim); letter-spacing: .04em;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rise { animation: none; opacity: 1; transform: none; }
+    .glint { animation: none; opacity: 0; }
+  }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <!-- ============ CABEÇALHO ============ -->
+    <header class="head rise d1">
+      <svg class="mark" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+        <!-- bateia / peneira de garimpo vista de lado -->
+        <ellipse cx="50" cy="62" rx="34" ry="12" fill="#202430" stroke="#333A4A" stroke-width="2"/>
+        <path d="M18 60c0 9 14 15 32 15s32-6 32-15" stroke="#4A5266" stroke-width="2" fill="none"/>
+        <!-- nugget de ouro -->
+        <g class="nugget">
+          <path d="M42 55c-3-4 1-9 6-9 3 0 5 1 8 0 4-1 7 3 5 7-1 3-4 4-8 5-6 1-9 0-11-3z"
+                fill="#E8B04B" stroke="#B4832E" stroke-width="1.5"/>
+          <path d="M46 50c2 1 5 1 8 0" stroke="#F6D48A" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        </g>
+        <!-- brilho intermitente -->
+        <g class="glint" stroke="#F6D48A" stroke-width="2" stroke-linecap="round">
+          <path d="M62 40v8"/><path d="M58 44h8"/>
+        </g>
+      </svg>
+      <h1 class="brand">Garimpo <em>Ofertas</em></h1>
+      <div class="handle" id="handle">@garimpoofertas</div>
+      <p class="tagline" id="tagline">A pechincha tá lá no fundo. Eu cavo, você aproveita.</p>
+    </header>
+
+    <!-- ============ CANAIS ============ -->
+    <div class="eyebrow rise d2">Entre e receba na hora</div>
+    <nav id="ctas" class="rise d2"></nav>
+
+    <!-- ============ PEPITA DA SEMANA ============ -->
+    <div class="eyebrow rise d3">Pepita da semana</div>
+    <section id="pepita-slot" class="rise d3"></section>
+
+    <!-- ============ ONDE EU GARIMPO ============ -->
+    <div class="eyebrow rise d4">Onde eu garimpo</div>
+    <div id="stores" class="stores rise d4"></div>
+
+    <!-- ============ TRANSPARÊNCIA ============ -->
+    <p class="note rise d5">
+      Uso <b>links de afiliado</b>. Você paga o mesmo preço de sempre —
+      e ainda ajuda o Garimpo a continuar cavando.
+    </p>
+    <div class="foot rise d6">© <span id="year"></span> Garimpo Ofertas</div>
+  </main>
+
+<script>
+/* ==================================================================
+   CONFIG — troque só aqui pelos seus links de verdade.
+
+   Em cada card:
+     - url com link real  -> card clicável (redireciona).
+     - url: "" + mostrar:true -> card aparece como "em breve" (NÃO redireciona);
+       é só colar a url depois que ele vira clicável sozinho.
+     - url vazia sem mostrar -> card fica escondido.
+   ================================================================== */
+const CONFIG = {
+  handle: "@garimpoofertas",
+  tagline: "A pechincha tá lá no fundo. Eu cavo, você aproveita.",
+
+  // Botões de canal, em ordem. O 1º card clicável fica destacado (dourado).
+  canais: [
+    {
+      tipo: "whatsapp",
+      titulo: "Canal no WhatsApp",
+      sub: "Ofertas direto no seu WhatsApp",
+      url: "",              // <-- cole o link do canal aqui depois
+      mostrar: true         // aparece como "em breve" enquanto a url estiver vazia
+    },
+    {
+      tipo: "telegram",
+      titulo: "Canal no Telegram",
+      sub: "As pepitas também caem por aqui",
+      url: "",              // <-- cole o link do canal aqui depois
+      mostrar: true
+    },
+    {
+      tipo: "instagram",
+      titulo: "Me segue no Instagram",
+      sub: "Bastidores do garimpo do dia",
+      url: "https://instagram.com/garimpoofertas"     // <-- troque
+    }
+  ],
+
+  // Oferta em destaque. Use o link de afiliado gerado pela sua ferramenta.
+  pepita: {
+    nome: "Amplificador de Guitarra Vorax 1050 Studio 50W",
+    imagem: "",                     // URL de imagem (deixe "" p/ esconder a foto)
+    de: "R$ 899",                   // preço "de" (opcional, "" p/ ocultar)
+    por: "R$ 649",                  // preço atual
+    url: "https://meli.la/32XjEbd"  // <-- seu link de afiliado
+  },
+
+  // Lojas onde você garimpa (suas vitrines/perfis de afiliado).
+  lojas: [
+    { nome: "Amazon",        url: "https://www.amazon.com.br/shop/SEU_PERFIL" },
+    { nome: "Mercado Livre", url: "https://www.mercadolivre.com.br/social/SEU_TAG" },
+    { nome: "Shopee",        url: "" }   // em breve
+  ]
+};
+
+/* ---------- ícones (SVG inline, sem logos de marca) ---------- */
+const ICONS = {
+  whatsapp: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.7 4.8-1.3A10 10 0 1 0 12 2Zm5.6 14.1c-.2.6-1.2 1.2-1.7 1.3-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 .9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.1.1.3 0 .5l-.4.5c-.1.1-.3.3-.1.6.1.3.6 1 1.3 1.6.9.8 1.6 1 1.9 1.2.2.1.4.1.5-.1l.6-.7c.2-.2.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.7-.1 1.3Z"/></svg>',
+  telegram: '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 2.7 11.7c-1 .4-1 1.4 0 1.7l4.9 1.5 1.9 5.9c.2.6.5.7 1 .3l2.7-2.2 4.6 3.4c.6.4 1.2.2 1.4-.5l3.3-15.4c.2-.9-.4-1.4-1.6-1Zm-3.4 3.3-8 7.2c-.3.2-.5.6-.5.9l-.3 2.9-1.3-4.1 9.6-6.4c.4-.3.9.2.5.5Z"/></svg>',
+  instagram:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>',
+  link:     '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>'
+};
+const ARROW = '<svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+/* ---------- render ---------- */
+function el(html) { const t = document.createElement("template"); t.innerHTML = html.trim(); return t.content.firstChild; }
+
+document.getElementById("handle").textContent = CONFIG.handle;
+document.getElementById("tagline").textContent = CONFIG.tagline;
+document.getElementById("year").textContent = new Date().getFullYear();
+
+// canais
+const ctas = document.getElementById("ctas");
+const temLink = (u) => !!u && !u.includes("SEU_") && u !== "#";
+let primaryUsado = false;
+CONFIG.canais
+  .filter(c => temLink(c.url) || c.mostrar)
+  .forEach((c) => {
+    const icon = ICONS[c.tipo] || ICONS.link;
+    if (temLink(c.url)) {
+      const cls = primaryUsado ? "" : "primary";
+      primaryUsado = true;
+      ctas.appendChild(el(`
+        <a class="cta ${cls}" href="${c.url}" target="_blank" rel="noopener">
+          <span class="ic">${icon}</span>
+          <span class="txt"><b>${c.titulo}</b><span>${c.sub}</span></span>
+          ${ARROW}
+        </a>`));
+    } else {
+      // placeholder: visível, porém sem redirecionar (vira link ao preencher a url)
+      ctas.appendChild(el(`
+        <div class="cta disabled" role="link" aria-disabled="true">
+          <span class="ic">${icon}</span>
+          <span class="txt"><b>${c.titulo}</b><span>${c.sub}</span></span>
+          <span class="soon">em breve</span>
+        </div>`));
+    }
+  });
+
+// pepita da semana
+const p = CONFIG.pepita;
+if (p && p.url) {
+  const img = p.imagem ? `<img class="pepita-img" src="${p.imagem}" alt="">` : "";
+  const de  = p.de ? `<s>${p.de}</s>` : "";
+  document.getElementById("pepita-slot").appendChild(el(`
+    <article class="pepita">
+      <div class="pepita-body">
+        ${img}
+        <div class="pepita-info">
+          <h3>${p.nome}</h3>
+          <span class="price">${de}${p.por}</span>
+        </div>
+      </div>
+      <a class="pepita-cta" href="${p.url}" target="_blank" rel="noopener">Ver oferta</a>
+    </article>`));
+} else {
+  document.querySelectorAll(".eyebrow")[1]?.remove();
+}
+
+// lojas
+const stores = document.getElementById("stores");
+CONFIG.lojas.filter(l => l.url && !l.url.includes("SEU_")).forEach(l => {
+  stores.appendChild(el(`
+    <a class="store" href="${l.url}" target="_blank" rel="noopener">
+      <span class="dot"></span>${l.nome}
+    </a>`));
+});
+if (!stores.children.length) { stores.remove(); document.querySelectorAll(".eyebrow")[2]?.remove(); }
+</script>
+</body>
+</html>
